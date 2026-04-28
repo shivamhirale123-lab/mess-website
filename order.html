@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annapurna Tiffin Service</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092') no-repeat center center/cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.6);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.order-btn { background: green; color: white; }
+.call-btn { background: blue; color: white; }
+.map-btn { background: red; color: white; }
+
+button:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+  <div class="container">
+    <h2>🍱 Order Tiffin</h2>
+
+    <form id="orderForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="text" id="mobile" placeholder="Mobile Number" required>
+      
+      <!-- NEW Address Field -->
+      <textarea id="address" placeholder="Enter your Address" required></textarea>
+
+      <textarea id="order" placeholder="Enter your order" required></textarea>
+
+      <button type="submit" class="order-btn">Place Order</button>
+    </form>
+
+    <!-- Call -->
+    <a href="tel:9021306769">
+      <button class="call-btn">📞 Call Now</button>
+    </a>
+
+    <!-- Map -->
+    <a href="https://www.google.com/maps?q=Pune" target="_blank">
+      <button class="map-btn">📍 View Location</button>
+    </a>
+
+  </div>
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    var name = document.getElementById("name").value;
+    var mobile = document.getElementById("mobile").value;
+    var address = document.getElementById("address").value;
+    var order = document.getElementById("order").value;
+
+    var message = "New Order:%0A"
+                + "Name: " + name + "%0A"
+                + "Mobile: " + mobile + "%0A"
+                + "Address: " + address + "%0A"
+                + "Order: " + order;
+
+    var phoneNumber = "919021306769";
+
+    var whatsappURL = "https://wa.me/" + phoneNumber + "?text=" + message;
+
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+</body>
+</html>
